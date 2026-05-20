@@ -1,0 +1,85 @@
+<%- include('partials/header', {pageTitle: project ? 'Edit Project' : 'New Project'}) %>
+
+<div class="admin-page">
+  <div class="admin-page__header">
+    <h1 class="admin-page__title"><%= project ? 'Edit Project' : 'New Project' %></h1>
+    <a href="/x-admin" class="admin-btn admin-btn--ghost">← Back</a>
+  </div>
+
+  <% if(error) { %>
+    <div class="admin-alert admin-alert--error">Please fill in all required fields.</div>
+  <% } %>
+
+  <form action="<%= action %>" method="POST" enctype="multipart/form-data" class="admin-form-main">
+    <div class="admin-form-grid">
+      <div class="admin-form__group">
+        <label>Project Title *</label>
+        <input type="text" name="title" value="<%= project ? project.title : '' %>" required placeholder="e.g. The Meridian Residence">
+      </div>
+      <div class="admin-form__group">
+        <label>Category *</label>
+        <input type="text" name="category" value="<%= project ? project.category : '' %>" required placeholder="e.g. Residential, Commercial, Interior">
+      </div>
+      <div class="admin-form__group">
+        <label>Year</label>
+        <input type="text" name="year" value="<%= project ? project.year : new Date().getFullYear() %>" placeholder="2024">
+      </div>
+      <div class="admin-form__group">
+        <label>Location</label>
+        <input type="text" name="location" value="<%= project ? project.location : '' %>" placeholder="Karachi, Pakistan">
+      </div>
+    </div>
+
+    <div class="admin-form__group">
+      <label>Description</label>
+      <textarea name="description" rows="5" placeholder="Describe the project..."><%= project ? project.description : '' %></textarea>
+    </div>
+
+    <div class="admin-form__group">
+      <label class="admin-checkbox-label">
+        <input type="checkbox" name="featured" <%= project && project.featured ? 'checked' : '' %>>
+        <span>Feature on homepage</span>
+      </label>
+    </div>
+
+    <div class="admin-form__group">
+      <label>Cover Image</label>
+      <% if(project && project.coverImage && !project.coverImage.includes('placeholder')) { %>
+        <div class="current-img-wrap">
+          <img src="<%= project.coverImage %>" alt="Cover" class="current-img">
+          <span class="current-img__label">Current cover</span>
+        </div>
+      <% } %>
+      <input type="file" name="coverImage" accept="image/*" class="admin-file-input">
+      <p class="admin-form__hint">Recommended: 1600×900px or wider. JPEG/PNG/WebP.</p>
+    </div>
+
+    <div class="admin-form__group">
+      <label>Gallery Images</label>
+      <% if(project && project.images && project.images.length > 0) { %>
+        <div class="gallery-preview">
+          <% project.images.forEach(img => { %>
+            <div class="gallery-preview__item">
+              <img src="<%= img %>" alt="">
+              <form action="/x-admin/projects/<%= project.id %>/remove-image" method="POST" class="gallery-preview__remove-form">
+                <input type="hidden" name="imgPath" value="<%= img %>">
+                <button type="submit" class="gallery-preview__remove" title="Remove">×</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+      <input type="file" name="images" accept="image/*" multiple class="admin-file-input">
+      <p class="admin-form__hint">Select multiple images. New uploads will replace existing gallery.</p>
+    </div>
+
+    <div class="admin-form__actions">
+      <button type="submit" class="admin-btn admin-btn--primary admin-btn--lg">
+        <%= project ? 'Save Changes' : 'Create Project' %>
+      </button>
+      <a href="/x-admin" class="admin-btn admin-btn--ghost admin-btn--lg">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

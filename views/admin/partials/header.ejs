@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' — ' : '' %>Admin — INSIDE.</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body admin-body--panel">
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__logo">
+        <img src="/images/logo.jpeg" alt="INSIDE." class="admin-sidebar__img">
+        <span>Admin Panel</span>
+      </div>
+      <nav class="admin-sidebar__nav">
+        <a href="/x-admin" class="admin-sidebar__link">Dashboard</a>
+        <a href="/x-admin/projects/new" class="admin-sidebar__link">New Project</a>
+        <a href="/x-admin/messages" class="admin-sidebar__link">Messages</a>
+        <a href="/x-admin/settings" class="admin-sidebar__link">Site Settings</a>
+        <a href="/x-admin/change-password" class="admin-sidebar__link">Change Password</a>
+        <div class="admin-sidebar__divider"></div>
+        <a href="/" target="_blank" class="admin-sidebar__link admin-sidebar__link--ext">View Site ↗</a>
+        <a href="/x-admin/logout" class="admin-sidebar__link admin-sidebar__link--logout">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">

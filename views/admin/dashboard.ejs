@@ -1,0 +1,81 @@
+<%- include('partials/header', {pageTitle: 'Dashboard'}) %>
+
+<div class="admin-page">
+  <div class="admin-page__header">
+    <h1 class="admin-page__title">Dashboard</h1>
+    <a href="/x-admin/projects/new" class="admin-btn admin-btn--primary">+ New Project</a>
+  </div>
+
+  <% if(msg) { %>
+    <div class="admin-alert admin-alert--success"><%= msg %></div>
+  <% } %>
+
+  <div class="admin-stats">
+    <div class="admin-stat-card">
+      <span class="admin-stat-card__num"><%= projects.length %></span>
+      <span class="admin-stat-card__label">Total Projects</span>
+    </div>
+    <div class="admin-stat-card">
+      <span class="admin-stat-card__num"><%= projects.filter(p => p.featured).length %></span>
+      <span class="admin-stat-card__label">Featured</span>
+    </div>
+    <div class="admin-stat-card">
+      <span class="admin-stat-card__num"><%= [...new Set(projects.map(p => p.category))].length %></span>
+      <span class="admin-stat-card__label">Categories</span>
+    </div>
+    <div class="admin-stat-card">
+      <a href="/x-admin/messages" style="text-decoration:none;color:inherit">
+        <span class="admin-stat-card__num"><%= unreadCount %></span>
+        <span class="admin-stat-card__label">Unread Messages</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="admin-table-wrap">
+    <h2 class="admin-section-title">All Projects</h2>
+    <% if(projects.length === 0) { %>
+      <div class="admin-empty">No projects yet. <a href="/x-admin/projects/new">Create one →</a></div>
+    <% } else { %>
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Cover</th>
+          <th>Title</th>
+          <th>Category</th>
+          <th>Year</th>
+          <th>Location</th>
+          <th>Featured</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% projects.forEach(project => { %>
+        <tr>
+          <td>
+            <% if(project.coverImage && !project.coverImage.includes('placeholder')) { %>
+              <img src="<%= project.coverImage %>" alt="" class="admin-table__thumb">
+            <% } else { %>
+              <div class="admin-table__thumb admin-table__thumb--ph"></div>
+            <% } %>
+          </td>
+          <td class="admin-table__title"><%= project.title %></td>
+          <td><span class="admin-badge"><%= project.category %></span></td>
+          <td><%= project.year %></td>
+          <td><%= project.location %></td>
+          <td><%= project.featured ? '✓' : '—' %></td>
+          <td class="admin-table__actions">
+            <a href="/projects/<%= project.id %>" target="_blank" class="admin-btn admin-btn--sm admin-btn--ghost">View</a>
+            <a href="/x-admin/projects/<%= project.id %>/edit" class="admin-btn admin-btn--sm admin-btn--secondary">Edit</a>
+            <form action="/x-admin/projects/<%= project.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete this project?')">
+              <button type="submit" class="admin-btn admin-btn--sm admin-btn--danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <% } %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

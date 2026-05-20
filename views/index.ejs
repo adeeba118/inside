@@ -1,0 +1,109 @@
+<%- include('partials/header', {showLoader: true}) %>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__bg">
+      <% const featured = projects.filter(p => p.featured); %>
+      <% if(featured.length > 0 && featured[0].coverImage && !featured[0].coverImage.includes('placeholder')) { %>
+        <img src="<%= featured[0].coverImage %>" alt="Hero" class="hero__img hero__img--active">
+      <% } else { %>
+        <div class="hero__img hero__img--active hero__placeholder"></div>
+      <% } %>
+    </div>
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow">Architecture & Interiors</p>
+      <h1 class="hero__heading"><%= settings.heroHeading %></h1>
+      <p class="hero__sub"><%= settings.heroSubtext %></p>
+      <div class="hero__actions">
+        <a href="/projects" class="btn btn--outline"><span>View Projects</span><span class="btn__arrow">→</span></a>
+        <a href="/contact" class="btn--ghost">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span class="hero__scroll-word">Scroll</span>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-track">
+      <% const tags = ['Architecture','Interior Design','Residential','Commercial','Cultural','Shaping Aesthetics','Spatial Design','Karachi','Lahore','Islamabad']; %>
+      <% for(let r=0;r<4;r++) { tags.forEach(t => { %>
+        <span class="marquee-item"><%= t %></span>
+      <% }) } %>
+    </div>
+  </div>
+
+  <!-- About -->
+  <section class="about-strip">
+    <div class="about-strip__inner">
+      <div class="about-strip__text">
+        <p class="about-strip__label">About the Firm</p>
+        <h2 class="section-heading">Shaping<br><em style="font-style:italic;color:var(--gray-dark)">Human</em> Experience</h2>
+        <p><%= settings.aboutText %></p>
+        <a href="/projects" class="link-arrow">Explore Our Work →</a>
+      </div>
+      <div class="about-strip__stat">
+        <div class="stat">
+          <span class="stat__num"><%= projects.length %>+</span>
+          <span class="stat__label">Projects</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">10+</span>
+          <span class="stat__label">Years</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">3</span>
+          <span class="stat__label">Cities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Projects -->
+  <section class="section">
+    <div class="section__header">
+      <div>
+        <p class="section-label">Portfolio</p>
+        <h2 class="section-heading">Selected Work</h2>
+      </div>
+      <a href="/projects" class="link-arrow">All Projects →</a>
+    </div>
+    <div class="projects-grid">
+      <% projects.filter(p => p.featured).slice(0,4).forEach((project, i) => { %>
+      <article class="project-card <%= i === 0 ? 'project-card--large' : '' %>">
+        <a href="/projects/<%= project.id %>" class="project-card__link">
+          <div class="project-card__img-wrap">
+            <% if(project.coverImage && !project.coverImage.includes('placeholder')) { %>
+              <img src="<%= project.coverImage %>" alt="<%= project.title %>" class="project-card__img" loading="lazy">
+            <% } else { %>
+              <div class="project-card__img project-card__img--ph"><span><%= project.category %></span></div>
+            <% } %>
+            <span class="project-card__view">View Project</span>
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__cat"><%= project.category %></span>
+            <h3 class="project-card__title"><%= project.title %></h3>
+            <span class="project-card__year"><%= project.location %> · <%= project.year %></span>
+          </div>
+        </a>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-section__inner">
+      <p class="cta-section__label">Let's Collaborate</p>
+      <h2>Have a project<br><em style="font-style:italic;opacity:.6">in mind?</em></h2>
+      <p>We take on select projects where we believe we can add genuine value.</p>
+      <a href="/contact" class="btn btn--dark" style="border:1px solid rgba(255,255,255,.15)"><span>Get In Touch</span><span class="btn__arrow">→</span></a>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,71 @@
+<%- include('partials/header', {title: 'Contact'}) %>
+
+<main>
+  <section class="page-hero" data-title="Hello">
+    <div class="page-hero__inner">
+      <p class="page-hero__label">Get In Touch</p>
+      <h1 class="page-hero__title">Contact Us</h1>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <h2>Let's Work<br><em style="font-style:italic;color:var(--gray-dark)">Together</em></h2>
+        <p>We take on select projects where we believe we can add genuine value. Reach out to tell us about yours.</p>
+        <div class="contact-details">
+          <div class="contact-detail">
+            <span class="contact-detail__label">Email</span>
+            <a href="mailto:<%= settings.contactEmail %>" class="contact-detail__val"><%= settings.contactEmail %></a>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail__label">Phone</span>
+            <span class="contact-detail__val"><%= settings.contactPhone %></span>
+          </div>
+          <div class="contact-detail">
+            <span class="contact-detail__label">Location</span>
+            <span class="contact-detail__val"><%= settings.contactAddress %></span>
+          </div>
+        </div>
+        <div class="contact-social">
+          <% if(settings.instagram && settings.instagram !== '#') { %>
+            <a href="<%= settings.instagram %>" target="_blank" class="social-link">Instagram</a>
+          <% } %>
+          <% if(settings.behance && settings.behance !== '#') { %>
+            <a href="<%= settings.behance %>" target="_blank" class="social-link">Behance</a>
+          <% } %>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <% if(sent) { %>
+          <div class="form-success">
+            <p class="section-label" style="margin-bottom:20px">Message Received</p>
+            <h3>Thank you for<br><em style="font-style:italic;font-weight:300">reaching out.</em></h3>
+            <p>We'll review your message and be in touch shortly.</p>
+            <a href="/contact" class="link-arrow">Send another message →</a>
+          </div>
+        <% } else { %>
+          <% if(error) { %><div class="form-error">Please fill in all fields to continue.</div><% } %>
+          <form action="/contact" method="POST" class="contact-form">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea id="message" name="message" rows="6" placeholder="Tell us about your project..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn--dark" style="align-self:flex-start"><span>Send Message</span><span class="btn__arrow">→</span></button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

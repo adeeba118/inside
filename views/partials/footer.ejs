@@ -1,0 +1,29 @@
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img src="/images/logo.jpeg" alt="<%= settings.firmName %>" class="footer__logo">
+        <p class="footer__tagline"><%= settings.tagline %></p>
+      </div>
+      <div class="footer__links">
+        <a href="/">Home</a>
+        <a href="/projects">Projects</a>
+        <a href="/contact">Contact</a>
+      </div>
+      <div class="footer__contact">
+        <p><%= settings.contactEmail %></p>
+        <p><%= settings.contactPhone %></p>
+        <p><%= settings.contactAddress %></p>
+        <div class="footer__social">
+          <% if(settings.instagram && settings.instagram !== '#') { %><a href="<%= settings.instagram %>" target="_blank">Instagram</a><% } %>
+          <% if(settings.behance && settings.behance !== '#') { %><a href="<%= settings.behance %>" target="_blank">Behance</a><% } %>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>&copy; <%= new Date().getFullYear() %> <%= settings.firmName %>. All rights reserved.</p>
+      <p style="font-size:10px;opacity:.15;letter-spacing:.08em">Shaping Aesthetics</p>
+    </div>
+  </footer>
+  <script src="/js/main.js"></script>
+</body>
+</html>

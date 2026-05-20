@@ -1,0 +1,112 @@
+{
+  "settings": {
+    "firmName": "INSIDE.",
+    "tagline": "Shaping Aesthetics",
+    "heroHeading": "Architecture That Defines Space",
+    "heroSubtext": "We believe architecture is the art of shaping human experience — every line, every form, every material chosen with purpose.",
+    "aboutText": "INSIDE. is a design-forward architecture and interior firm dedicated to creating spaces that inspire. Our work spans residential, commercial, and cultural projects, each crafted with precision and intention.",
+    "contactEmail": "hello@insidearchitects.com",
+    "contactPhone": "+92 21 000 0000",
+    "contactAddress": "Karachi, Pakistan",
+    "instagram": "#",
+    "behance": "#"
+  },
+  "projects": [
+    {
+      "id": "1",
+      "title": "The Meridian Residence",
+      "category": "Residential",
+      "year": "2024",
+      "location": "Karachi, Pakistan",
+      "description": "A private residence that blurs the boundary between interior and exterior. Raw concrete meets warm timber in a dialogue of contrasting materials.",
+      "coverImage": "/uploads/1779261936746-274961546.jpg",
+      "images": [
+        "/uploads/1779261936747-401831874.jpg",
+        "/uploads/1779261936750-206195483.jpg",
+        "/uploads/1779261936752-618150329.jpg",
+        "/uploads/1779261936756-218478157.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "2",
+      "title": "Axis Commercial Tower",
+      "category": "Commercial",
+      "year": "2023",
+      "location": "Lahore, Pakistan",
+      "description": "A 22-floor tower defined by its faceted glass facade, creating dynamic reflections throughout the day.",
+      "coverImage": "/uploads/1779262006921-592377787.jpg",
+      "images": [
+        "/uploads/1779262006923-63924143.jpg",
+        "/uploads/1779262006926-54454391.jpg",
+        "/uploads/1779262006929-157102729.jpg",
+        "/uploads/1779262006930-690913031.jpg",
+        "/uploads/1779262006931-974572466.jpg",
+        "/uploads/1779262006933-986398543.jpg"
+      ],
+      "featured": true
+    },
+    {
+      "id": "3",
+      "title": "Void House",
+      "category": "Residential",
+      "year": "2023",
+      "location": "Islamabad, Pakistan",
+      "description": "Built around a central courtyard void, this home channels light into every room while maintaining total privacy.",
+      "coverImage": "/images/placeholder3.jpg",
+      "images": [],
+      "featured": false
+    },
+    {
+      "id": "4",
+      "title": "The Loom Studio",
+      "category": "Interior",
+      "year": "2022",
+      "location": "Karachi, Pakistan",
+      "description": "A fashion studio interior where textured walls, brass detailing, and curated lighting create an immersive brand experience.",
+      "coverImage": "/images/placeholder4.jpg",
+      "images": [],
+      "featured": true
+    },
+    {
+      "id": "5",
+      "title": "Horizon Cultural Centre",
+      "category": "Cultural",
+      "year": "2022",
+      "location": "Karachi, Pakistan",
+      "description": "A public cultural space with sweeping roof forms inspired by the coastal landscape.",
+      "coverImage": "/images/placeholder5.jpg",
+      "images": [],
+      "featured": false
+    },
+    {
+      "id": "6",
+      "title": "Archive Office",
+      "category": "Commercial",
+      "year": "2021",
+      "location": "Karachi, Pakistan",
+      "description": "A minimalist office environment designed to foster deep focus and creative collaboration.",
+      "coverImage": "/images/placeholder6.jpg",
+      "images": [],
+      "featured": false
+    }
+  ],
+  "messages": [
+    {
+      "id": "1779266660274",
+      "name": "adeeba nadeem",
+      "email": "adeebanadeem810@gmail.com",
+      "message": "aaaaaaaaa",
+      "date": "2026-05-20T08:44:20.274Z",
+      "read": false
+    },
+    {
+      "id": "1779264137210",
+      "name": "adeeba nadeem",
+      "email": "adeebanadeem810@gmail.com",
+      "message": "addadada",
+      "date": "2026-05-20T08:02:17.211Z",
+      "read": false
+    }
+  ]
+}

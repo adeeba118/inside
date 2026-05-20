@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — INSIDE.</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+  <div class="admin-login">
+    <div class="admin-login__box">
+      <img src="/images/logo.jpeg" alt="INSIDE." class="admin-login__logo">
+      <h1 class="admin-login__title">Admin Portal</h1>
+      <% if(error) { %>
+        <div class="admin-alert admin-alert--error">Invalid credentials. Please try again.</div>
+      <% } %>
+      <form action="/x-admin/login" method="POST" class="admin-form">
+        <div class="admin-form__group">
+          <label>Username</label>
+          <input type="text" name="username" required autocomplete="off">
+        </div>
+        <div class="admin-form__group">
+          <label>Password</label>
+          <input type="password" name="password" required>
+        </div>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--full">Sign In</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<%- include('partials/header', {pageTitle: 'Messages'}) %>
+
+<div class="admin-page">
+  <div class="admin-page__header">
+    <h1 class="admin-page__title">Messages</h1>
+    <span class="admin-badge" style="padding:6px 14px;font-size:12px;"><%= messages.filter(m => !m.read).length %> unread</span>
+  </div>
+
+  <% if(msg) { %>
+    <div class="admin-alert admin-alert--success"><%= msg %></div>
+  <% } %>
+
+  <% if(messages.length === 0) { %>
+    <div class="admin-table-wrap">
+      <div class="admin-empty" style="text-align:center;padding:60px 0;">
+        <p style="font-size:15px;margin-bottom:8px;">No messages yet.</p>
+        <p style="color:var(--admin-muted);font-size:13px;">When visitors submit the contact form, their messages will appear here.</p>
+      </div>
+    </div>
+  <% } else { %>
+  <div class="admin-table-wrap">
+    <table class="admin-table" style="table-layout:fixed;width:100%">
+      <colgroup>
+        <col style="width:160px">
+        <col style="width:190px">
+        <col>
+        <col style="width:150px">
+        <col style="width:160px">
+      </colgroup>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Message</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% messages.forEach(m => { %>
+        <tr style="<%= !m.read ? 'background:var(--admin-white);font-weight:500' : '' %>">
+          <td style="vertical-align:top;padding-top:14px">
+            <% if(!m.read) { %><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#1a1a1a;margin-right:6px;vertical-align:middle;"></span><% } %>
+            <%= m.name %>
+          </td>
+          <td style="vertical-align:top;padding-top:14px">
+            <a href="mailto:<%= m.email %>" style="color:var(--admin-text);text-decoration:underline;font-size:13px"><%= m.email %></a>
+          </td>
+          <td style="vertical-align:top;padding-top:14px;padding-right:16px">
+            <p style="font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:80px;overflow:hidden;margin:0"><%= m.message %></p>
+          </td>
+          <td style="vertical-align:top;padding-top:14px;font-size:12px;color:var(--admin-muted);">
+            <%= new Date(m.date).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'}) %>
+            <br><%= new Date(m.date).toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'}) %>
+          </td>
+          <td style="vertical-align:top;padding-top:12px">
+            <div class="admin-table__actions">
+              <% if(!m.read) { %>
+              <form action="/x-admin/messages/<%= m.id %>/read" method="POST" style="display:inline">
+                <button class="admin-btn admin-btn--sm admin-btn--secondary" type="submit">Mark Read</button>
+              </form>
+              <% } %>
+              <form action="/x-admin/messages/<%= m.id %>/delete" method="POST" style="display:inline" onsubmit="return confirm('Delete this message?')">
+                <button class="admin-btn admin-btn--sm admin-btn--danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

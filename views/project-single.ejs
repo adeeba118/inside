@@ -1,0 +1,92 @@
+<%- include('partials/header', {title: project.title}) %>
+
+<main>
+  <section class="project-hero">
+    <div class="project-hero__bg">
+      <% if(project.coverImage && !project.coverImage.includes('placeholder')) { %>
+        <img src="<%= project.coverImage %>" alt="<%= project.title %>" class="project-hero__img">
+      <% } else { %>
+        <div class="project-hero__img project-hero__img--ph"></div>
+      <% } %>
+    </div>
+    <div class="project-hero__overlay"></div>
+    <div class="project-hero__content">
+      <span class="project-hero__cat"><%= project.category %></span>
+      <h1 class="project-hero__title"><%= project.title %></h1>
+      <div class="project-hero__meta">
+        <span><%= project.location %></span>
+        <span class="sep">·</span>
+        <span><%= project.year %></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section project-detail">
+    <div class="project-detail__layout">
+      <div class="project-detail__desc">
+        <h2>About This Project</h2>
+        <p><%= project.description %></p>
+      </div>
+      <div class="project-detail__meta-box">
+        <div class="meta-item">
+          <span class="meta-label">Category</span>
+          <span class="meta-value"><%= project.category %></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Location</span>
+          <span class="meta-value"><%= project.location %></span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Year</span>
+          <span class="meta-value"><%= project.year %></span>
+        </div>
+        <div class="meta-item" style="border-bottom:none">
+          <a href="/contact" class="link-arrow" style="margin-top:8px">Start a Project →</a>
+        </div>
+      </div>
+    </div>
+
+    <% if(project.images && project.images.length > 0) { %>
+    <div class="project-gallery">
+      <% project.images.forEach(img => { %>
+        <div class="project-gallery__item">
+          <img src="<%= img %>" alt="<%= project.title %>" loading="lazy">
+        </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+
+  <section class="section related-projects" style="padding-top:80px">
+    <div class="section__header">
+      <div>
+        <p class="section-label">Continue Exploring</p>
+        <h2 class="section-heading">More Projects</h2>
+      </div>
+      <a href="/projects" class="link-arrow">All Projects →</a>
+    </div>
+    <div class="projects-grid">
+      <% projects.filter(p => p.id !== project.id).slice(0,3).forEach(p => { %>
+      <article class="project-card">
+        <a href="/projects/<%= p.id %>" class="project-card__link">
+          <div class="project-card__img-wrap">
+            <% if(p.coverImage && !p.coverImage.includes('placeholder')) { %>
+              <img src="<%= p.coverImage %>" alt="<%= p.title %>" class="project-card__img" loading="lazy">
+            <% } else { %>
+              <div class="project-card__img project-card__img--ph"><span><%= p.category %></span></div>
+            <% } %>
+            <span class="project-card__view">View Project</span>
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__cat"><%= p.category %></span>
+            <h3 class="project-card__title"><%= p.title %></h3>
+            <span class="project-card__year"><%= p.location %> · <%= p.year %></span>
+          </div>
+        </a>
+      </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

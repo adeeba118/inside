@@ -1,0 +1,53 @@
+<%- include('partials/header', {title: 'Projects'}) %>
+
+<main>
+  <section class="page-hero" data-title="Work">
+    <div class="page-hero__inner">
+      <p class="page-hero__label">Portfolio</p>
+      <h1 class="page-hero__title">All Projects</h1>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:64px">
+    <% const categories = ['all', ...new Set(allProjects.map(p => p.category))]; %>
+    <div class="filter-bar" style="padding:0;margin-bottom:48px">
+      <% categories.forEach(cat => { %>
+        <a href="/projects<%= cat !== 'all' ? '?category=' + cat : '' %>"
+           class="filter-btn <%= category === cat ? 'filter-btn--active' : '' %>">
+          <span><%= cat.charAt(0).toUpperCase() + cat.slice(1) %></span>
+        </a>
+      <% }) %>
+    </div>
+
+    <% if(projects.length === 0) { %>
+      <div class="empty-state">
+        <p>No projects in this category.</p>
+        <a href="/projects" class="link-arrow">View all →</a>
+      </div>
+    <% } else { %>
+    <div class="projects-grid projects-grid--full">
+      <% projects.forEach(project => { %>
+      <article class="project-card">
+        <a href="/projects/<%= project.id %>" class="project-card__link">
+          <div class="project-card__img-wrap">
+            <% if(project.coverImage && !project.coverImage.includes('placeholder')) { %>
+              <img src="<%= project.coverImage %>" alt="<%= project.title %>" class="project-card__img" loading="lazy">
+            <% } else { %>
+              <div class="project-card__img project-card__img--ph"><span><%= project.category %></span></div>
+            <% } %>
+            <span class="project-card__view">View Project</span>
+          </div>
+          <div class="project-card__info">
+            <span class="project-card__cat"><%= project.category %></span>
+            <h3 class="project-card__title"><%= project.title %></h3>
+            <span class="project-card__year"><%= project.location %> · <%= project.year %></span>
+          </div>
+        </a>
+      </article>
+      <% }) %>
+    </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

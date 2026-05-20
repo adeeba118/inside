@@ -1,0 +1,81 @@
+<%- include('partials/header', {pageTitle: 'Site Settings'}) %>
+
+<div class="admin-page">
+  <div class="admin-page__header">
+    <h1 class="admin-page__title">Site Settings</h1>
+  </div>
+
+  <% if(msg) { %>
+    <div class="admin-alert admin-alert--success"><%= msg %></div>
+  <% } %>
+
+  <form action="/x-admin/settings" method="POST" class="admin-form-main">
+    <div class="admin-form-section">
+      <h2 class="admin-form-section__title">Brand</h2>
+      <div class="admin-form-grid">
+        <div class="admin-form__group">
+          <label>Firm Name</label>
+          <input type="text" name="firmName" value="<%= settings.firmName %>" required>
+        </div>
+        <div class="admin-form__group">
+          <label>Tagline</label>
+          <input type="text" name="tagline" value="<%= settings.tagline %>">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-form-section">
+      <h2 class="admin-form-section__title">Homepage</h2>
+      <div class="admin-form__group">
+        <label>Hero Heading</label>
+        <input type="text" name="heroHeading" value="<%= settings.heroHeading %>">
+      </div>
+      <div class="admin-form__group">
+        <label>Hero Subtext</label>
+        <textarea name="heroSubtext" rows="3"><%= settings.heroSubtext %></textarea>
+      </div>
+      <div class="admin-form__group">
+        <label>About Text</label>
+        <textarea name="aboutText" rows="4"><%= settings.aboutText %></textarea>
+      </div>
+    </div>
+
+    <div class="admin-form-section">
+      <h2 class="admin-form-section__title">Contact Information</h2>
+      <div class="admin-form-grid">
+        <div class="admin-form__group">
+          <label>Email</label>
+          <input type="email" name="contactEmail" value="<%= settings.contactEmail %>">
+        </div>
+        <div class="admin-form__group">
+          <label>Phone</label>
+          <input type="text" name="contactPhone" value="<%= settings.contactPhone %>">
+        </div>
+        <div class="admin-form__group">
+          <label>Address / City</label>
+          <input type="text" name="contactAddress" value="<%= settings.contactAddress %>">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-form-section">
+      <h2 class="admin-form-section__title">Social Links</h2>
+      <div class="admin-form-grid">
+        <div class="admin-form__group">
+          <label>Instagram URL</label>
+          <input type="url" name="instagram" value="<%= settings.instagram %>" placeholder="https://instagram.com/...">
+        </div>
+        <div class="admin-form__group">
+          <label>Behance URL</label>
+          <input type="url" name="behance" value="<%= settings.behance %>" placeholder="https://behance.net/...">
+        </div>
+      </div>
+    </div>
+
+    <div class="admin-form__actions">
+      <button type="submit" class="admin-btn admin-btn--primary admin-btn--lg">Save All Settings</button>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>
